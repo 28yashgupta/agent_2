@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills Intelligence · Deloitte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Deloitte<span class="dot">.</span></div>
+      <div class="divider"></div>
+      <div class="brand-sub">Skills&nbsp;Intelligence</div>
+      <nav class="top-steps" aria-hidden="true">
+        <span class="ts" id="ts1">01 Extraction</span>
+        <span class="ts" id="ts2">02 Normalization</span>
+        <span class="ts" id="ts3">03 Prevalence</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- HERO -->
+    <section class="hero reveal">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Workforce Skills Intelligence Platform</p>
+      <h1>Workforce skills,<br><span class="hl">quantified.</span></h1>
+      <p class="lede">
+        An agentic pipeline that reads your job descriptions, consolidates skills through
+        embedding-based clustering, and ranks demand across every business function —
+        delivering decision-ready workforce intelligence.
+      </p>
+      <div class="hero-strip">
+        <div class="hs-item">
+          <span class="hs-num">01</span>
+          <span class="hs-name">Skill Extraction</span>
+          <span class="hs-desc">Function-aligned, parallel processing</span>
+        </div>
+        <div class="hs-sep"></div>
+        <div class="hs-item">
+          <span class="hs-num">02</span>
+          <span class="hs-name">Skill Normalization</span>
+          <span class="hs-desc">Graph RAG clusters + definitions</span>
+        </div>
+        <div class="hs-sep"></div>
+        <div class="hs-item">
+          <span class="hs-num">03</span>
+          <span class="hs-name">Demand Prevalence</span>
+          <span class="hs-desc">Year-wise counts, indexed 0–100</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INPUTS -->
+    <section class="card reveal" style="--d:1">
+      <div class="card-head">
+        <div class="ch-left">
+          <span class="kicker">Inputs</span>
+          <h2>Provide your data</h2>
+          <p class="card-desc">A function taxonomy and a portfolio of job descriptions.</p>
+        </div>
+        <span class="stage-pill" id="uploadPill">awaiting files</span>
+      </div>
+      <div class="dropzones">
+        <label class="dropzone" id="dzFunctions" for="functionsInput">
+          <div class="dz-mark">F</div>
+          <div class="dz-body">
+            <div class="dz-title">Functions file</div>
+            <div class="dz-hint"><code>.xlsx</code> — <code>Function name</code>, <code>Definition</code></div>
+            <div class="dz-file" id="functionsName">No file selected</div>
+          </div>
+          <input type="file" id="functionsInput" accept=".xlsx,.xls" hidden />
+        </label>
+        <label class="dropzone" id="dzZip" for="zipInput">
+          <div class="dz-mark">JD</div>
+          <div class="dz-body">
+            <div class="dz-title">Job descriptions</div>
+            <div class="dz-hint"><code>.zip</code> — <code>JobTitle</code>, <code>JobDescription</code></div>
+            <div class="dz-file" id="zipName">No file selected</div>
+          </div>
+          <input type="file" id="zipInput" accept=".zip" hidden />
+        </label>
+      </div>
+      <p class="err" id="errMsg"></p>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="card step reveal" id="step1" style="--d:2">
+      <div class="card-head">
+        <div class="ch-left">
+          <span class="kicker">Agent 01</span>
+          <h2>Skill Extraction</h2>
+          <p class="card-desc">Aligns every posting to a function — non-matching postings are skipped — and extracts skills from the rest in parallel.</p>
+        </div>
+        <span class="agent-state" id="s1state">idle</span>
+      </div>
+      <div class="step-actions">
+        <button class="run-btn slim" id="runExtractBtn" disabled><span>Run Skill Extraction</span><span class="run-arrow">→</span></button>
+        <button class="download-btn" id="dlExtractBtn" hidden><span class="dl-ic">⤓</span> Extraction workbook</button>
+      </div>
+      <div class="progress-wrap" id="p1wrap" hidden>
+        <div class="progress-bar"><div class="progress-fill" id="p1fill"></div></div>
+        <div class="stat-tiles cols-4">
+          <div class="tile"><span class="t-num" id="cTotal">0</span><span class="t-lbl">postings</span></div>
+          <div class="tile ok"><span class="t-num" id="cAligned">0</span><span class="t-lbl">aligned</span></div>
+          <div class="tile skip"><span class="t-num" id="cSkipped">0</span><span class="t-lbl">skipped</span></div>
+          <div class="tile err"><span class="t-num" id="cErrors">0</span><span class="t-lbl">errors</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card step locked reveal" id="step2" style="--d:3">
+      <div class="card-head">
+        <div class="ch-left">
+          <span class="kicker">Agent 02</span>
+          <h2>Skill Normalization <span class="rag-tag">GRAPH RAG</span></h2>
+          <p class="card-desc">Defines every unique skill, embeds skill + definition, then builds a similarity graph and uses community detection to merge skills that are related even indirectly — each group gets one canonical name.</p>
+        </div>
+        <span class="agent-state" id="s2state">locked</span>
+      </div>
+      <div class="step-actions">
+        <button class="run-btn slim" id="runNormalizeBtn" disabled><span>Run Normalization</span><span class="run-arrow">→</span></button>
+        <button class="download-btn" id="dlNormalizeBtn" hidden><span class="dl-ic">⤓</span> Normalization workbook</button>
+      </div>
+      <div class="progress-wrap" id="p2wrap" hidden>
+        <div class="progress-bar"><div class="progress-fill" id="p2fill"></div></div>
+        <p class="prog-caption" id="normCaption" hidden></p>
+        <div class="stat-tiles cols-2">
+          <div class="tile"><span class="t-num" id="cUnique">0</span><span class="t-lbl">unique skills</span></div>
+          <div class="tile accent"><span class="t-num" id="cClusters">0</span><span class="t-lbl">normalized</span></div>
+        </div>
+        <div class="tuning" id="tuningPanel" hidden>
+          <div class="tuning-head">
+            <span class="kicker">Threshold tuning</span>
+            <p class="card-desc">Embeddings (skill + definition) are cached — re-cluster instantly at any similarity threshold and compare, without re-embedding.</p>
+          </div>
+          <div class="thresh-controls">
+            <div class="thresh-btns" id="threshBtns">
+              <button type="button" data-t="1.00">1.00</button>
+              <button type="button" data-t="0.95">0.95</button>
+              <button type="button" data-t="0.90">0.90</button>
+              <button type="button" data-t="0.85">0.85</button>
+              <button type="button" data-t="0.80">0.80</button>
+            </div>
+            <div class="thresh-slider">
+              <input type="range" id="threshRange" min="0.70" max="0.99" step="0.01" value="0.78" />
+              <span class="thresh-val" id="threshVal">0.78</span>
+              <button class="run-btn slim" id="reclusterBtn"><span>Re-cluster</span><span class="run-arrow">↻</span></button>
+            </div>
+          </div>
+          <div class="graph-wrap"><img id="graphImg" alt="Skill similarity graph (clusters)" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="card step locked reveal" id="step3" style="--d:4">
+      <div class="card-head">
+        <div class="ch-left">
+          <span class="kicker">Agent 03</span>
+          <h2>Aggregation &amp; Prevalence</h2>
+          <p class="card-desc">Counts normalized skills year-wise per function and indexes demand 0–100 — the most sought-after skill in each function sets the benchmark.</p>
+        </div>
+        <span class="agent-state" id="s3state">locked</span>
+      </div>
+      <div class="step-actions">
+        <button class="run-btn slim" id="runAggregateBtn" disabled><span>Run Aggregation &amp; Prevalence</span><span class="run-arrow">→</span></button>
+        <button class="download-btn primary" id="dlPrevBtn" hidden><span class="dl-ic">⤓</span> Prevalence workbook</button>
+      </div>
+      <div class="progress-wrap" id="p3wrap" hidden>
+        <div class="progress-bar"><div class="progress-fill" id="p3fill"></div></div>
+        <p class="card-desc" id="p3caption" style="margin-top:16px"></p>
+        <div class="table-scroll" id="p3tableWrap" hidden>
+          <table class="preview" id="prevTable">
+            <thead><tr><th>Function</th><th>Skill</th><th class="demand-col">Score</th><th>Stats trend</th><th>LLM trend</th></tr></thead>
+            <tbody id="prevBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <span class="foot-brand">Deloitte<span class="dot">.</span></span>
+      <span class="foot-line">Skills Intelligence — internal analytics workspace</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
